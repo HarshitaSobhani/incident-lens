@@ -1,0 +1,22 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Incidents: authenticated staff can read, only backend can write via admin SDK
+    match /incidents/{incidentId} {
+      allow read: if request.auth != null && request.auth.token.role in ['staff', 'admin', 'responder'];
+      allow write: if false; // Admin SDK only
+      allow update: if request.auth != null
+        && request.auth.token.role in ['staff', 'admin']
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['status', 'acknowledged_by', 'acknowledged_at']);
+    }
+
+    // Cameras: authenticated staff read, admin writes
+    match /cameras/{cameraId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.token.role == 'admin';
+    }
+  }
+}

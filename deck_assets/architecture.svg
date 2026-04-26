@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 720" font-family="Inter, system-ui, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B0F14"/>
+      <stop offset="1" stop-color="#141A22"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4F9CF9"/>
+    </marker>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1400" height="720" fill="url(#bg)"/>
+
+  <text x="60" y="60" fill="#E8ECF1" font-size="30" font-weight="700">IncidentLens · System Architecture</text>
+  <text x="60" y="90" fill="#4F9CF9" font-size="15" font-weight="600" letter-spacing="2">CCTV → DETECT → ALERT · SUB-5-SECOND PIPELINE</text>
+
+  <!-- Row 1: CCTV → Sampler → Face Blur → Gemini -->
+  <g>
+    <!-- CCTV -->
+    <rect x="60" y="160" width="220" height="120" rx="12" fill="#141A22" stroke="#2D3748"/>
+    <text x="170" y="200" fill="#4F9CF9" font-size="12" text-anchor="middle" font-weight="700" letter-spacing="1.2">INPUT</text>
+    <text x="170" y="230" fill="#E8ECF1" font-size="18" text-anchor="middle" font-weight="700">CCTV Feed</text>
+    <text x="170" y="255" fill="#8A94A6" font-size="13" text-anchor="middle">Hotel cameras · RTSP</text>
+
+    <!-- Frame sampler -->
+    <rect x="320" y="160" width="220" height="120" rx="12" fill="#141A22" stroke="#2D3748"/>
+    <text x="430" y="200" fill="#4F9CF9" font-size="12" text-anchor="middle" font-weight="700" letter-spacing="1.2">EDGE</text>
+    <text x="430" y="230" fill="#E8ECF1" font-size="18" text-anchor="middle" font-weight="700">Frame Sampler</text>
+    <text x="430" y="255" fill="#8A94A6" font-size="13" text-anchor="middle">Every 3 sec · OpenCV</text>
+
+    <!-- Face blur -->
+    <rect x="580" y="160" width="220" height="120" rx="12" fill="#141A22" stroke="#FFB020"/>
+    <text x="690" y="200" fill="#FFB020" font-size="12" text-anchor="middle" font-weight="700" letter-spacing="1.2">PRIVACY</text>
+    <text x="690" y="230" fill="#E8ECF1" font-size="18" text-anchor="middle" font-weight="700">Face Blur</text>
+    <text x="690" y="255" fill="#8A94A6" font-size="13" text-anchor="middle">Edge · Haar cascade</text>
+
+    <!-- Gemini -->
+    <rect x="840" y="160" width="260" height="120" rx="12" fill="#141A22" stroke="#4F9CF9" filter="url(#glow)"/>
+    <text x="970" y="200" fill="#4F9CF9" font-size="12" text-anchor="middle" font-weight="700" letter-spacing="1.2">GOOGLE AI</text>
+    <text x="970" y="230" fill="#E8ECF1" font-size="18" text-anchor="middle" font-weight="700">Gemini 2.0 Flash</text>
+    <text x="970" y="255" fill="#8A94A6" font-size="13" text-anchor="middle">Vision → structured JSON</text>
+
+    <!-- Arrows row 1 -->
+    <line x1="280" y1="220" x2="320" y2="220" stroke="#4F9CF9" stroke-width="2" marker-end="url(#arrow)"/>
+    <line x1="540" y1="220" x2="580" y2="220" stroke="#4F9CF9" stroke-width="2" marker-end="url(#arrow)"/>
+    <line x1="800" y1="220" x2="840" y2="220" stroke="#4F9CF9" stroke-width="2" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- Confidence gate -->
+  <g>
+    <polygon points="1170,170 1340,220 1170,270 1100,220" fill="#141A22" stroke="#FFB020"/>
+    <text x="1220" y="215" fill="#FFB020" font-size="12" text-anchor="middle" font-weight="700" letter-spacing="1.2">GATE</text>
+    <text x="1220" y="240" fill="#E8ECF1" font-size="15" text-anchor="middle" font-weight="700">confidence ≥ τ</text>
+    <line x1="1100" y1="220" x2="1100" y2="220" stroke="#4F9CF9" stroke-width="2"/>
+    <!-- arrow from Gemini to gate -->
+    <line x1="1100" y1="220" x2="1100" y2="220" stroke="#4F9CF9" stroke-width="2" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- Vertical arrow from gate down to fan-out -->
+  <line x1="1220" y1="270" x2="1220" y2="340" stroke="#4F9CF9" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Row 2: Firestore / Brief / FCM -->
+  <g>
+    <!-- Firestore -->
+    <rect x="120" y="370" width="260" height="140" rx="12" fill="#141A22" stroke="#FF9F1C"/>
+    <text x="250" y="410" fill="#FF9F1C" font-size="12" text-anchor="middle" font-weight="700" letter-spacing="1.2">FIREBASE</text>
+    <text x="250" y="440" fill="#E8ECF1" font-size="18" text-anchor="middle" font-weight="700">Firestore</text>
+    <text x="250" y="465" fill="#8A94A6" font-size="13" text-anchor="middle">incidents collection</text>
+    <text x="250" y="485" fill="#8A94A6" font-size="13" text-anchor="middle">realtime listeners</text>
+
+    <!-- Gemini brief -->
+    <rect x="430" y="370" width="280" height="140" rx="12" fill="#141A22" stroke="#4F9CF9"/>
+    <text x="570" y="410" fill="#4F9CF9" font-size="12" text-anchor="middle" font-weight="700" letter-spacing="1.2">GOOGLE AI · PASS 2</text>
+    <text x="570" y="440" fill="#E8ECF1" font-size="18" text-anchor="middle" font-weight="700">Responder Brief</text>
+    <text x="570" y="465" fill="#8A94A6" font-size="13" text-anchor="middle">3 lines · WHAT · WHERE</text>
+    <text x="570" y="485" fill="#8A94A6" font-size="13" text-anchor="middle">· PRIORITY action</text>
+
+    <!-- FCM + Email -->
+    <rect x="760" y="370" width="280" height="140" rx="12" fill="#141A22" stroke="#FF9F1C"/>
+    <text x="900" y="410" fill="#FF9F1C" font-size="12" text-anchor="middle" font-weight="700" letter-spacing="1.2">FIREBASE</text>
+    <text x="900" y="440" fill="#E8ECF1" font-size="18" text-anchor="middle" font-weight="700">Cloud Messaging</text>
+    <text x="900" y="465" fill="#8A94A6" font-size="13" text-anchor="middle">push to staff devices</text>
+    <text x="900" y="485" fill="#8A94A6" font-size="13" text-anchor="middle">+ email stub</text>
+
+    <!-- Dashboard -->
+    <rect x="1090" y="370" width="260" height="140" rx="12" fill="#141A22" stroke="#4F9CF9" filter="url(#glow)"/>
+    <text x="1220" y="410" fill="#4F9CF9" font-size="12" text-anchor="middle" font-weight="700" letter-spacing="1.2">CONTROL ROOM</text>
+    <text x="1220" y="440" fill="#E8ECF1" font-size="18" text-anchor="middle" font-weight="700">Flutter Web</text>
+    <text x="1220" y="465" fill="#8A94A6" font-size="13" text-anchor="middle">camera grid · alerts</text>
+    <text x="1220" y="485" fill="#8A94A6" font-size="13" text-anchor="middle">ack · resolve · audit</text>
+  </g>
+
+  <!-- Fan-out arrows -->
+  <line x1="1200" y1="340" x2="250" y2="370" stroke="#4F9CF9" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.7" marker-end="url(#arrow)"/>
+  <line x1="1220" y1="340" x2="570" y2="370" stroke="#4F9CF9" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.7" marker-end="url(#arrow)"/>
+  <line x1="1240" y1="340" x2="900" y2="370" stroke="#4F9CF9" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.7" marker-end="url(#arrow)"/>
+
+  <!-- Arrow Firestore ↔ Dashboard -->
+  <line x1="380" y1="440" x2="1090" y2="440" stroke="#FF9F1C" stroke-width="1.5" opacity="0.6" marker-end="url(#arrow)"/>
+
+  <!-- Bottom: hosting row -->
+  <g transform="translate(60,570)">
+    <text x="0" y="0" fill="#8A94A6" font-size="13" font-weight="700" letter-spacing="1.4">DEPLOYMENT</text>
+    <rect x="0" y="20" width="240" height="80" rx="10" fill="#0F141B" stroke="#2D3748"/>
+    <text x="120" y="55" fill="#E8ECF1" font-size="15" text-anchor="middle" font-weight="600">FastAPI</text>
+    <text x="120" y="78" fill="#8A94A6" font-size="12" text-anchor="middle">Cloud Run · asia-south1</text>
+
+    <rect x="270" y="20" width="240" height="80" rx="10" fill="#0F141B" stroke="#2D3748"/>
+    <text x="390" y="55" fill="#E8ECF1" font-size="15" text-anchor="middle" font-weight="600">Firebase Hosting</text>
+    <text x="390" y="78" fill="#8A94A6" font-size="12" text-anchor="middle">Flutter Web build</text>
+
+    <rect x="540" y="20" width="240" height="80" rx="10" fill="#0F141B" stroke="#2D3748"/>
+    <text x="660" y="55" fill="#E8ECF1" font-size="15" text-anchor="middle" font-weight="600">Firebase Auth</text>
+    <text x="660" y="78" fill="#8A94A6" font-size="12" text-anchor="middle">role-based staff access</text>
+
+    <rect x="810" y="20" width="240" height="80" rx="10" fill="#0F141B" stroke="#2D3748"/>
+    <text x="930" y="55" fill="#E8ECF1" font-size="15" text-anchor="middle" font-weight="600">Secret Manager</text>
+    <text x="930" y="78" fill="#8A94A6" font-size="12" text-anchor="middle">Gemini key · no repo</text>
+
+    <rect x="1080" y="20" width="240" height="80" rx="10" fill="#0F141B" stroke="#2D3748"/>
+    <text x="1200" y="55" fill="#E8ECF1" font-size="15" text-anchor="middle" font-weight="600">Firestore Rules</text>
+    <text x="1200" y="78" fill="#8A94A6" font-size="12" text-anchor="middle">admin-SDK writes only</text>
+  </g>
+</svg>

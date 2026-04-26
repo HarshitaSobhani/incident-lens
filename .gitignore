@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Env
+.env
+.env.local
+*.key
+serviceAccountKey.json
+firebase-adminsdk-*.json
+
+# Flutter
+frontend/build/
+frontend/.dart_tool/
+frontend/.flutter-plugins
+frontend/.flutter-plugins-dependencies
+frontend/.packages
+frontend/.pub/
+frontend/pubspec.lock
+
+# Node
+node_modules/
+dist/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Sample data (keep clips gitignored unless tiny)
+sample_data/clips/*.mp4
+sample_data/clips/*.mov
+sample_data/clips/*.avi
+
+# Build outputs
+*.log

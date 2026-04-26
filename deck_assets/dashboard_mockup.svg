@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900" font-family="Inter, system-ui, sans-serif">
+  <rect width="1400" height="900" fill="#0B0F14"/>
+
+  <!-- Top bar -->
+  <rect x="0" y="0" width="1400" height="56" fill="#0B0F14"/>
+  <circle cx="30" cy="28" r="5" fill="#4F9CF9"/>
+  <text x="50" y="34" fill="#E8ECF1" font-size="17" font-weight="700">IncidentLens</text>
+  <text x="175" y="34" fill="#8A94A6" font-size="14">Control Room</text>
+
+  <!-- Latency HUD -->
+  <rect x="1060" y="14" width="190" height="28" rx="6" fill="#141A22" stroke="#2D3748"/>
+  <circle cx="1078" cy="28" r="3" fill="#4F9CF9"/>
+  <text x="1092" y="32" fill="#E8ECF1" font-size="12">Avg 3.8s detect → alert</text>
+  <circle cx="1330" cy="28" r="10" fill="#141A22" stroke="#2D3748"/>
+
+  <!-- Divider -->
+  <line x1="0" y1="56" x2="1400" y2="56" stroke="#1F2730"/>
+
+  <!-- Alert feed sidebar (right) -->
+  <rect x="1000" y="56" width="400" height="844" fill="#0F141B"/>
+  <line x1="1000" y1="56" x2="1000" y2="900" stroke="#1F2730"/>
+  <text x="1020" y="94" fill="#E8ECF1" font-size="15" font-weight="700">Live Alerts</text>
+  <text x="1320" y="94" fill="#8A94A6" font-size="12" text-anchor="end">2 active</text>
+  <line x1="1000" y1="110" x2="1400" y2="110" stroke="#1F2730"/>
+
+  <!-- Alert card 1 CRITICAL -->
+  <g transform="translate(1020,128)">
+    <rect width="360" height="128" rx="10" fill="#141A22" stroke="#E5484D"/>
+    <rect x="14" y="14" width="70" height="22" rx="5" fill="#E5484D" opacity="0.18" stroke="#E5484D"/>
+    <text x="49" y="30" fill="#E5484D" font-size="10" font-weight="800" text-anchor="middle" letter-spacing="1">CRITICAL</text>
+    <text x="95" y="30" fill="#E5484D" font-size="12" font-weight="800" letter-spacing="0.6">FIRE</text>
+    <text x="350" y="30" fill="#8A94A6" font-size="11" text-anchor="end">14:22:07</text>
+    <text x="14" y="64" fill="#E8ECF1" font-size="13" font-weight="700">Kitchen Prep Area</text>
+    <text x="14" y="86" fill="#C8D0DB" font-size="12">Small flames near stove area.</text>
+    <text x="14" y="104" fill="#C8D0DB" font-size="12">Visible smoke accumulating.</text>
+    <text x="14" y="120" fill="#8A94A6" font-size="11">⚡ 91% confidence</text>
+  </g>
+
+  <!-- Alert card 2 HIGH -->
+  <g transform="translate(1020,272)">
+    <rect width="360" height="128" rx="10" fill="#141A22" stroke="#FF9F1C"/>
+    <rect x="14" y="14" width="50" height="22" rx="5" fill="#FF9F1C" opacity="0.18" stroke="#FF9F1C"/>
+    <text x="39" y="30" fill="#FF9F1C" font-size="10" font-weight="800" text-anchor="middle" letter-spacing="1">HIGH</text>
+    <text x="75" y="30" fill="#FF9F1C" font-size="12" font-weight="800" letter-spacing="0.6">FALL</text>
+    <text x="350" y="30" fill="#8A94A6" font-size="11" text-anchor="end">14:19:32</text>
+    <text x="14" y="64" fill="#E8ECF1" font-size="13" font-weight="700">Corridor 3F West</text>
+    <text x="14" y="86" fill="#C8D0DB" font-size="12">Elderly guest collapsed on floor,</text>
+    <text x="14" y="104" fill="#C8D0DB" font-size="12">not moving for 8 seconds.</text>
+    <text x="14" y="120" fill="#8A94A6" font-size="11">⚡ 87% confidence</text>
+  </g>
+
+  <!-- Empty slot -->
+  <g transform="translate(1020,416)">
+    <rect width="360" height="128" rx="10" fill="none" stroke="#1F2730" stroke-dasharray="3 4"/>
+    <text x="180" y="70" fill="#3A4656" font-size="12" text-anchor="middle">No further active incidents</text>
+  </g>
+
+  <!-- Main: camera grid -->
+  <g transform="translate(24,80)">
+    <!-- Row 1 -->
+    <!-- Cam 1 Lobby (normal) -->
+    <g transform="translate(0,0)">
+      <rect width="316" height="238" rx="12" fill="#141A22" stroke="#1F2730"/>
+      <rect x="12" y="12" width="292" height="155" rx="8" fill="#000"/>
+      <circle cx="26" cy="26" r="4" fill="#E5484D"/>
+      <text x="38" y="30" fill="#C8D0DB" font-size="10" letter-spacing="1">REC</text>
+      <text x="280" y="30" fill="#C8D0DB" font-size="10" text-anchor="end">14:22:18</text>
+      <text x="158" y="100" fill="#3A4656" font-size="32" text-anchor="middle" opacity="0.3">▶</text>
+      <text x="12" y="190" fill="#E8ECF1" font-size="14" font-weight="700">Lobby · Main Entrance</text>
+      <text x="12" y="208" fill="#8A94A6" font-size="12">Ground Floor · Lobby</text>
+      <rect x="12" y="218" width="60" height="14" rx="3" fill="#4F9CF9" opacity="0.15"/>
+      <text x="42" y="229" fill="#4F9CF9" font-size="10" font-weight="700" text-anchor="middle" letter-spacing="1">CLEAR</text>
+    </g>
+
+    <!-- Cam 2 Corridor (ALERT) -->
+    <g transform="translate(330,0)">
+      <rect width="316" height="238" rx="12" fill="#141A22" stroke="#FF9F1C" stroke-width="2"/>
+      <rect x="12" y="12" width="292" height="155" rx="8" fill="#000"/>
+      <circle cx="26" cy="26" r="4" fill="#E5484D"/>
+      <text x="38" y="30" fill="#C8D0DB" font-size="10" letter-spacing="1">REC</text>
+      <text x="280" y="30" fill="#C8D0DB" font-size="10" text-anchor="end">14:22:18</text>
+      <text x="158" y="105" fill="#FF9F1C" font-size="34" text-anchor="middle">⚠</text>
+      <text x="12" y="190" fill="#E8ECF1" font-size="14" font-weight="700">Corridor 3F West</text>
+      <text x="12" y="208" fill="#8A94A6" font-size="12">3rd Floor · Guest Rooms</text>
+      <text x="12" y="229" fill="#FF9F1C" font-size="11" font-weight="700" letter-spacing="1.2">FALL DETECTED</text>
+    </g>
+
+    <!-- Cam 3 Pool -->
+    <g transform="translate(660,0)">
+      <rect width="316" height="238" rx="12" fill="#141A22" stroke="#1F2730"/>
+      <rect x="12" y="12" width="292" height="155" rx="8" fill="#000"/>
+      <circle cx="26" cy="26" r="4" fill="#E5484D"/>
+      <text x="38" y="30" fill="#C8D0DB" font-size="10" letter-spacing="1">REC</text>
+      <text x="280" y="30" fill="#C8D0DB" font-size="10" text-anchor="end">14:22:18</text>
+      <text x="158" y="100" fill="#3A4656" font-size="32" text-anchor="middle" opacity="0.3">▶</text>
+      <text x="12" y="190" fill="#E8ECF1" font-size="14" font-weight="700">Pool Deck</text>
+      <text x="12" y="208" fill="#8A94A6" font-size="12">Rooftop · Recreation</text>
+      <rect x="12" y="218" width="60" height="14" rx="3" fill="#4F9CF9" opacity="0.15"/>
+      <text x="42" y="229" fill="#4F9CF9" font-size="10" font-weight="700" text-anchor="middle" letter-spacing="1">CLEAR</text>
+    </g>
+
+    <!-- Row 2 -->
+    <!-- Cam 4 Kitchen (CRITICAL) -->
+    <g transform="translate(0,250)">
+      <rect width="316" height="238" rx="12" fill="#141A22" stroke="#E5484D" stroke-width="2"/>
+      <rect x="12" y="12" width="292" height="155" rx="8" fill="#000"/>
+      <circle cx="26" cy="26" r="4" fill="#E5484D"/>
+      <text x="38" y="30" fill="#C8D0DB" font-size="10" letter-spacing="1">REC</text>
+      <text x="280" y="30" fill="#C8D0DB" font-size="10" text-anchor="end">14:22:18</text>
+      <text x="158" y="105" fill="#E5484D" font-size="34" text-anchor="middle">⚠</text>
+      <text x="12" y="190" fill="#E8ECF1" font-size="14" font-weight="700">Kitchen Prep Area</text>
+      <text x="12" y="208" fill="#8A94A6" font-size="12">Ground Floor · Back of House</text>
+      <text x="12" y="229" fill="#E5484D" font-size="11" font-weight="700" letter-spacing="1.2">FIRE · CRITICAL</text>
+    </g>
+
+    <!-- Cam 5 Parking -->
+    <g transform="translate(330,250)">
+      <rect width="316" height="238" rx="12" fill="#141A22" stroke="#1F2730"/>
+      <rect x="12" y="12" width="292" height="155" rx="8" fill="#000"/>
+      <circle cx="26" cy="26" r="4" fill="#E5484D"/>
+      <text x="38" y="30" fill="#C8D0DB" font-size="10" letter-spacing="1">REC</text>
+      <text x="280" y="30" fill="#C8D0DB" font-size="10" text-anchor="end">14:22:18</text>
+      <text x="158" y="100" fill="#3A4656" font-size="32" text-anchor="middle" opacity="0.3">▶</text>
+      <text x="12" y="190" fill="#E8ECF1" font-size="14" font-weight="700">Parking B2</text>
+      <text x="12" y="208" fill="#8A94A6" font-size="12">Basement 2 · Parking</text>
+      <rect x="12" y="218" width="60" height="14" rx="3" fill="#4F9CF9" opacity="0.15"/>
+      <text x="42" y="229" fill="#4F9CF9" font-size="10" font-weight="700" text-anchor="middle" letter-spacing="1">CLEAR</text>
+    </g>
+
+    <!-- Cam 6 Gym -->
+    <g transform="translate(660,250)">
+      <rect width="316" height="238" rx="12" fill="#141A22" stroke="#1F2730"/>
+      <rect x="12" y="12" width="292" height="155" rx="8" fill="#000"/>
+      <circle cx="26" cy="26" r="4" fill="#E5484D"/>
+      <text x="38" y="30" fill="#C8D0DB" font-size="10" letter-spacing="1">REC</text>
+      <text x="280" y="30" fill="#C8D0DB" font-size="10" text-anchor="end">14:22:18</text>
+      <text x="158" y="100" fill="#3A4656" font-size="32" text-anchor="middle" opacity="0.3">▶</text>
+      <text x="12" y="190" fill="#E8ECF1" font-size="14" font-weight="700">Gym Floor</text>
+      <text x="12" y="208" fill="#8A94A6" font-size="12">2nd Floor · Recreation</text>
+      <rect x="12" y="218" width="60" height="14" rx="3" fill="#4F9CF9" opacity="0.15"/>
+      <text x="42" y="229" fill="#4F9CF9" font-size="10" font-weight="700" text-anchor="middle" letter-spacing="1">CLEAR</text>
+    </g>
+  </g>
+
+  <!-- Watermark -->
+  <text x="24" y="890" fill="#3A4656" font-size="10" letter-spacing="1.5">INCIDENTLENS · CONTROL ROOM · DEMO MOCKUP</text>
+</svg>
