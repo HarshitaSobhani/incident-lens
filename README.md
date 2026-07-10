@@ -63,6 +63,17 @@ flutter pub get
 flutter run -d chrome
 ```
 
+## Limitations
+
+This is a hackathon submission (Google Solution Challenge 2026), not a production safety system — treat it as a proof of concept, not something to actually deploy in a hotel:
+
+- **No measured false-negative rate.** There's no benchmark dataset of real falls/fires/altercations this has been evaluated against — "detects falls, fights, fire, smoke" describes what the prompt asks Gemini Vision to look for, not a validated detection rate. A missed real emergency is the failure mode that matters most here, and it's currently unmeasured.
+- **3-second frame sampling is a latency/cost tradeoff, not a guarantee.** A fast-moving incident (a fall, an ignition) can happen and partially resolve between sampled frames.
+- **Face-blurring is OpenCV-based, not adversarially tested.** It's a privacy best-effort, not a guarantee against re-identification, especially in low light or partial occlusion.
+- **Single-vendor dependency.** Detection quality is entirely gated on Gemini 2.0 Flash Vision's behavior on CCTV-style footage — no fallback model or on-prem alternative, and no vendor SLA for a safety-relevant workload.
+- **Alert dispatch has no confirmed-receipt loop.** FCM push is fire-and-forget from the backend's perspective; there's no acknowledgment tracking to confirm a human actually saw the alert.
+- **Untested at real CCTV scale.** Built and demoed against sample clips (`sample_data/`), not continuous multi-camera production feeds, so behavior under sustained load / camera dropout is unknown.
+
 ## SDG alignment
 
 - **SDG 3** Good Health and Well-being
